@@ -1,0 +1,23 @@
+{% extends 'main/base.html'%}
+
+{% block content %}
+<h2>Панель администратора</h2>
+
+<a href='/login/'>Сменить аккаунт</a>
+
+{% for app in apps %}
+    <p>{{app.place_name}} | {{app.start_date}} | {{app.payment_method}} | {{app.status}} |</p>
+    <form method='POST' action='/update-status/{{ app.id }}/'>
+        {% csrf_token %}
+        <select name='status'>
+            <option value='Новая' {% if app.status == 'Новая' %} selected {% endif%}>Новая</option>
+            <option value='Банкет назначен' {% if app.status == 'Банкет назначен' %} selected {% endif%}>Банкет назначен</option>
+            <option value='Банкет завершен' {% if app.status == 'Банкет завершен' %} selected {% endif%}>Банкет завершен</option>
+        </select>
+        <button type='submit'>Изменить</button>
+    </form>
+{% empty %}
+    <p>Заявок пока нет</p>
+{% endfor %}
+
+{% endblock %}

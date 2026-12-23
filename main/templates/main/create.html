@@ -1,0 +1,23 @@
+{% extends 'main/base.html'%}
+
+{% block content %}
+<h2>Создание заявки</h2>
+
+<form method='POST'>
+    {% csrf_token %}
+    <select name='place_name'>
+        <option value='Зал'>Зал</option>
+        <option value='Ресторан'>Ресторан</option>
+        <option value='Летняя веранда'>Летняя веранда</option>
+        <option value='Закрытая веранда'>Закрытая веранда</option>
+    </select>
+    <input type='date' name='start_date' required>
+    <select name='payment_method'>
+        <option value='Наличными'>Наличными</option>
+        <option value='Переводом'>Переводом</option>
+    </select>
+    <button type='submit'>Создать заявку</button>
+</form>
+
+<a href='/applications/'>Мои заявки</a>
+{% endblock %}
